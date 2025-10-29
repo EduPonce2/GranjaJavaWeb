@@ -1,0 +1,37 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+<body>
+<div class="container">
+
+    <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+
+    <h2>Cultivos</h2>
+
+    <div>
+        <form class="form-horizontal" th:object="${entity}" th:action="@{/cultivos}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Descripcion</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" th:field="*{descrip}" placeholder="Descripcion" required/>
+                    <div class="text-danger" th:if="${#fields.hasErrors('descrip')}" th:errors="*{descrip}"></div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:10px;">
+                <div class="col-sm-12">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                    <!-- que Thymeleaf le agregue /mycompany -->
+                    <a class="btn btn-default" th:href="@{/cultivos}">Cancelar</a>
+                </div>
+            </div>
+
+            <h5 style="color:red;" th:text="${message}"></h5>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

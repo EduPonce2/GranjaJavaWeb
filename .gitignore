@@ -1,0 +1,12 @@
+﻿# Maven / Java
+target/
+*.log
+
+# IntelliJ / IDE
+.idea/
+*.iml
+out/
+
+# Credenciales locales (no subir)
+src/main/resources/application.properties
+!src/main/resources/application-example.properties

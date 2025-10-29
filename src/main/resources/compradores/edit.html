@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+
+<body>
+<div class="container">
+
+    <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+
+    <h2>Comprador</h2>
+
+    <div>
+        <form class="form-horizontal" th:object="${entity}" th:action="@{/compradores}" method="post">
+            <input type="hidden" th:field="*{id}"/>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Nombre</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" th:field="*{nombre}" placeholder="Nombre" />
+                    <div class="text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">CUIT</label>
+                <div class="col-sm-10">
+                    <!-- texto para no perder ceros/guiones -->
+                    <input type="text" class="form-control" th:field="*{cuit}" placeholder="20-12345678-9" />
+                    <div class="text-danger" th:if="${#fields.hasErrors('cuit')}" th:errors="*{cuit}"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Dirección</label>
+                <div class="col-sm-10">
+                    <input type="text" class="form-control" th:field="*{direccion}" placeholder="Calle 123, Piso 4" />
+                    <div class="text-danger" th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">IVA</label>
+                <div class="col-sm-10">
+                    <!--cambiar por input text si se prefiere -->
+                    <select class="form-control" th:field="*{iva}">
+                        <option value="" disabled th:selected="${iva == null}">Seleccione...</option>
+                        <option value="Responsable Inscripto">Responsable Inscripto</option>
+                        <option value="Monotributo">Monotributo</option>
+                        <option value="Exento">Exento</option>
+                        <option value="Consumidor Final">Consumidor Final</option>
+                    </select>
+                    <div class="text-danger" th:if="${#fields.hasErrors('iva')}" th:errors="*{iva}"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="col-sm-2 control-label">Observación</label>
+                <div class="col-sm-10">
+                    <textarea class="form-control" th:field="*{observacion}" rows="3" placeholder="Notas..."></textarea>
+                    <div class="text-danger" th:if="${#fields.hasErrors('observacion')}" th:errors="*{observacion}"></div>
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:10px;">
+                <div class="col-sm-12">
+                    <button type="submit" class="btn btn-success">Guardar</button>
+                    <a class="btn btn-default" th:href="${'/mycompany/compradores'}">Cancelar</a>
+                </div>
+            </div>
+
+            <h5 style="color:red;" th:text="${message}"></h5>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

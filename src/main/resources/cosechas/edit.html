@@ -1,0 +1,69 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+
+<body>
+<div class="container">
+
+    <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+
+    <div class="row" style="margin-top:10px; margin-bottom:10px;">
+        <div class="col-sm-8">
+            <h2 th:text="${entity.id} == null ? 'Nueva Cosecha' : 'Editar Cosecha'">Cosecha</h2>
+        </div>
+        <div class="col-sm-4 text-right">
+            <a class="btn btn-default" th:href="@{/cosechas}">Volver</a>
+        </div>
+    </div>
+
+    <div>
+        <h5 class="text-danger" th:text="${message}"></h5>
+    </div>
+
+    <form class="form-horizontal" th:object="${entity}" th:action="@{/cosechas}" method="post">
+        <input type="hidden" th:field="*{id}"/>
+
+        <div class="form-group">
+            <label class="col-sm-2 control-label">Fecha</label>
+            <div class="col-sm-10">
+                <input type="date" class="form-control" th:field="*{fecha}" required/>
+                <div class="text-danger" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></div>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px;">
+            <label class="col-sm-2 control-label">Rendimiento</label>
+            <div class="col-sm-10">
+                <input type="number" step="0.01" class="form-control" th:field="*{rendimiento}" placeholder="0.00" required/>
+                <div class="text-danger" th:if="${#fields.hasErrors('rendimiento')}" th:errors="*{rendimiento}"></div>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top:10px;">
+            <label class="col-sm-2 control-label">Plantación</label>
+            <div class="col-sm-10">
+                <!-- Importante: bind por id de la entidad relacionada -->
+                <select class="form-control" th:field="*{plantaciones.id}" required>
+                    <option value="" disabled
+                            th:selected="${entity.plantaciones == null}">-- Seleccioná una plantación --</option>
+                    <option th:each="p : ${plantaciones}"
+                            th:value="${p.id}"
+                            th:text="${p.periodo + ' - ' + p.cultivo.descrip + ' / ' + p.lote.descrip}">
+                    </option>
+                </select>
+                <div class="text-danger" th:if="${#fields.hasErrors('plantaciones')}" th:errors="*{plantaciones}"></div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:15px;">
+            <div class="col-sm-12">
+                <button type="submit" class="btn btn-success">Guardar</button>
+                <a class="btn btn-default" th:href="@{/cosechas}">Cancelar</a>
+            </div>
+        </div>
+    </form>
+
+</div>
+</body>
+</html>

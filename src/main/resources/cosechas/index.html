@@ -1,0 +1,76 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+
+<body>
+<div class="container">
+
+    <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+
+    <div class="row" style="margin-top:10px; margin-bottom:10px;">
+        <div class="col-sm-8">
+            <h2>Cosechas</h2>
+        </div>
+        <div class="col-sm-4 text-right">
+            <a class="btn btn-info" th:href="@{/cosechas}">Refrescar</a>
+            <a class="btn btn-default" th:href="@{/cosechas/create/0}">Nuevo</a>
+        </div>
+    </div>
+
+    <div>
+        <h5 style="color:red;" th:text="${message}"></h5>
+    </div>
+
+    <div th:if="${#lists.isEmpty(entities)}">
+        <p>No hay cosechas cargadas.</p>
+    </div>
+
+    <div th:if="${not #lists.isEmpty(entities)}">
+        <table class="table table-striped table-bordered" width="100%">
+            <thead>
+            <tr>
+                <th>Id</th>
+                <th>Fecha</th>
+                <th>Rendimiento</th>
+                <th>Plantación</th>
+                <th style="width: 6rem;">Editar</th>
+                <th style="width: 6rem;">Borrar</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="entity : ${entities}">
+                <td th:text="${entity.id}">1</td>
+                <td th:text="${entity.fecha != null ? #temporals.format(entity.fecha, 'dd/MM/yyyy') : '—'}">01/01/2025</td>
+                <td th:text="${entity.rendimiento}">0.00</td>
+                <td th:text="${entity.plantaciones != null ? (entity.plantaciones.periodo + ' - ' + entity.plantaciones.cultivo.descrip + ' / ' + entity.plantaciones.lote.descrip) : '—'}">
+                    2025/2026 - Trigo / Lote 1
+                </td>
+                <td>
+                    <a class="btn btn-warning btn-sm"
+                       th:href="@{'/cosechas/edit/' + ${entity.id}}">Editar</a>
+                </td>
+                <td>
+                    <a class="btn btn-danger btn-sm"
+                       th:onclick="|javascript:jsdelete(${entity.id})|">Borrar</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    function jsdelete(id) {
+      if (confirm('¿Seguro que querés eliminar el registro?')) {
+        // Thymeleaf completa el context path (/mycompany) automáticamente
+        window.location.href = /*[[@{/cosechas/delete/}]]*/ '' + id;
+      }
+    }
+    /*]]>*/
+</script>
+
+</body>
+</html>

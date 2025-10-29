@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<!--/*/ <th:block th:insert="~{top :: top}"></th:block> /*/-->
+<body>
+<div class="container">
+
+    <!--/*/ <th:block th:insert="~{header :: header}"></th:block> /*/-->
+
+    <div class="row">
+        <div class="col-sm-5">
+            <form class="form-horizontal" th:object="${entity}" th:action="@{/plantaciones/search}" method="post">
+                <div class="row">
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" th:field="*{periodo}" placeholder="Buscar por período (ej: 2024/2025)"/>
+                    </div>
+                    <div class="col-sm-2">
+                        <button type="submit" class="btn btn-success">Buscar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-sm-2">
+            <a class="btn btn-info" th:href="@{/plantaciones/refresh/}">Refrescar</a>
+            <a class="btn btn-default" th:href="@{/plantaciones/create/0}">Nuevo</a>
+        </div>
+
+        <div class="col-sm-12">
+            <h5 style="color:red;" th:text="${message}"></h5>
+        </div>
+    </div>
+
+    <br/>
+
+    <div th:if="${not #lists.isEmpty(entities)}">
+        <table class="table" width="100%">
+            <tr>
+                <th>ID</th>
+                <th>Período</th>
+                <th>Fecha</th>
+                <th>Cultivo</th>
+                <th>Lote</th>
+                <th>% Lote</th>
+                <th>Fecha Cierre</th>
+                <th>Editar</th>
+                <th>Borrar</th>
+            </tr>
+
+            <tr th:each="e : ${entities}">
+                <td th:text="${e.id}"></td>
+                <td th:text="${e.periodo}"></td>
+                <td th:text="${e.fecha}"></td>
+                <td th:text="${e.cultivo != null ? e.cultivo.descrip : ''}"></td>
+                <td th:text="${e.lote != null ? e.lote.descrip : ''}"></td>
+                <td th:text="${e.porcentaje_lote}"></td>
+                <td th:text="${e.fecha_cierre}"></td>
+                <td width="5%"><a class="btn btn-warning" th:href="@{'/plantaciones/edit/' + ${e.id}}">Editar</a></td>
+                <td width="5%"><a class="btn btn-danger" th:href="@{'/plantaciones/delete/' + ${e.id}}">Borrar</a></td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>
